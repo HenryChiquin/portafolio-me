@@ -16,6 +16,41 @@
     margin-bottom: var(--mb-1);
 }
 
+.testimonial__img--cofino {
+    width: 160px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 0;
+    background-color: #fff;
+}
+
+.testimonial__initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--title-color);
+    color: var(--container-color);
+    font-weight: var(--font-medium);
+    margin-bottom: var(--mb-1);
+}
+
+.testimonial__current {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 1rem;
+    background: var(--title-color);
+    color: var(--container-color);
+    font-size: var(--smaller-font-size);
+    margin-bottom: 0.75rem;
+}
+
+.testimonial__name a {
+    color: inherit;
+}
+
 .testimonial__name{
     font-size: var(--normal-font-size);
     font-weight: var(--font-medium);

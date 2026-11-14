@@ -1,18 +1,37 @@
-import React, { useRef } from 'react'
-import emailjs from '@emailjs/browser';
+import React, { useRef, useState } from 'react'
+import { CONTACT_EMAIL, sendMessage } from './sendMessage';
 import './contact.css'
 
 const Contact = () => {
     const form = useRef();
 
-    const sendEmail = (e) => {
+    const sending = useRef(false);
+    const [status, setStatus] = useState('idle');
+    const [errorDetail, setErrorDetail] = useState('');
+
+    const sendEmail = async (e) => {
       e.preventDefault();
-  
-      emailjs
-        .sendForm('service_5utwu9u', 'template_nqdr766', form.current, {
-          publicKey: 'BmQ5dTIshds2moGol',
-        })
-        e.target.reset()
+      if (sending.current) return;
+      const currentForm = form.current;
+      if (!currentForm.reportValidity()) return;
+      if (['name', 'email', 'project'].some(name => !currentForm.elements[name].value.trim())) {
+        setStatus('invalid');
+        return;
+      }
+      sending.current = true;
+      setErrorDetail('');
+      setStatus('sending');
+      try {
+        await sendMessage(currentForm);
+        currentForm.reset();
+        setStatus('success');
+      } catch (error) {
+        const detail = error?.text || error?.message || 'No se recibió respuesta del servicio de correo.';
+        setErrorDetail(detail);
+        setStatus('error');
+      } finally {
+        sending.current = false;
+      }
     };
 
     return (
@@ -28,9 +47,9 @@ const Contact = () => {
                         <div className="contact__card">
                             <i className="bx bx-mail-send contact__card-icon"></i>
                             <h3 className="contact__card-title">Email</h3>
-                            <span className="contact__card-data">chiquinhenry888@gmail.com</span>
+                            <span className="contact__card-data">{CONTACT_EMAIL}</span>
 
-                            <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox" className="contact__button">
+                            <a href={`mailto:${CONTACT_EMAIL}`} className="contact__button">
                                 Escríbeme{" "}
                                 <i className="bx bx-right-arrow-alt contact__button-icon"> </i>
                             </a>
@@ -64,20 +83,21 @@ const Contact = () => {
                     <h3 className="contact__title">Enviar un mensaje</h3>
 
                     <form  ref={form} onSubmit={sendEmail} className="contact__form">
+                        <input type="text" name="_honey" className="contact__honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                         <div className="contact__form-div">
-                            <label  className="contact__form-tag">Nombre</label>
-                            <input type="text" name='name' className='contact__form-input' placeholder='Ingrese su nombre'/>
+                            <label htmlFor="contact-name" className="contact__form-tag">Nombre</label>
+                            <input id="contact-name" required autoComplete="name" type="text" name='name' className='contact__form-input' placeholder='Ingrese su nombre'/>
                         </div>
 
                         <div className="contact__form-div">
-                            <label  className="contact__form-tag">Email</label>
-                            <input type="email" name='email' className='contact__form-input' placeholder='Ingrese su correo electrónico'/>
+                            <label htmlFor="contact-email" className="contact__form-tag">Email</label>
+                            <input id="contact-email" required autoComplete="email" type="email" name='email' className='contact__form-input' placeholder='Ingrese su correo electrónico'/>
                         </div>
 
                         <div className="contact__form-div contact__form-area">
-                            <label  className="contact__form-tag">Mensaje / Proyecto</label>
+                            <label htmlFor="contact-project" className="contact__form-tag">Mensaje / Proyecto</label>
                             <textarea 
-                                name="project" 
+                                id="contact-project" required name="project" 
                                 cols='30'
                                 rows='10'
                                 className='contact__form-input'
@@ -85,8 +105,8 @@ const Contact = () => {
                             ></textarea>
                         </div>
 
-                        <button className="button button--flex"> 
-                            Enviar
+                        <button type="submit" disabled={status === 'sending'} className="button button--flex"> 
+                            {status === 'sending' ? 'Enviando...' : 'Enviar'}
                             <svg
                                     className='button__icon'
                                     xmlns="http://www.w3.org/2000/svg"
@@ -105,6 +125,16 @@ const Contact = () => {
                                     ></path>
                             </svg>
                         </button>
+                        <p className="contact__status" role="status" aria-live="polite">
+                            {status === 'success' && 'Mensaje enviado al servicio de correo. ¡Gracias por escribirme!'}
+                            {status === 'error' && `No se pudo enviar el mensaje. Intenta de nuevo o escríbeme a ${CONTACT_EMAIL}. Tus datos se conservaron.`}
+                            {status === 'invalid' && 'Completa todos los campos con información válida.'}
+                        </p>
+                        {status === 'error' && (
+                            <p className="contact__status" role="alert">
+                                Detalle del servicio de correo: {errorDetail}
+                            </p>
+                        )}
                     </form>
                 </div>
             </div>

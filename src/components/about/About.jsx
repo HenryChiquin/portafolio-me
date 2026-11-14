@@ -17,10 +17,9 @@ function About(){
                 <Info/>
 
                 <p className="about__description">
-                    Me considero una persona autodidacta, creativo,
-                    disciplinado, responsable, con ganas de seguir
-                    aprendiendo, superarme y alcanzar mis objetivos tanto
-                    personales como profesional. 
+                    Soy desarrollador full stack, autodidacta y
+                    orientado a resolver problemas. Estoy incorporando herramientas
+                    de IA para mejorar mi proceso de desarrollo.
                 </p>
 
                 <a download="" href={CV} className="button button--flex">

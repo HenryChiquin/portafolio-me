@@ -107,13 +107,31 @@ const Qualification = () => {
                 ? "qualification__content qualification__content-active"
                 : "qualification__content"}>
             <div className="qualification__data">
+              <div></div>
+              <div>
+                <span className="qualification__rounder"></span>
+                <span className="qualification__line"></span>
+              </div>
+              <div>
+                <h3 className="qualification__title">Desarrollador F&amp;O</h3>
+                <span className="qualification__subtitle">
+                  Grupo Cofiño - Guatemala
+                </span>
+                <div className="qualification__calender">
+                  <i className="uil uil-calendar-alt"></i>{" "}
+                  <time dateTime="2024-05-06">6 de mayo de 2024</time> - Actual
+                </div>
+              </div>
+            </div>
+
+            <div className="qualification__data">
               <div>
                 <h3 className="qualification__title">Desarrollador IT</h3>
                 <span className="qualification__subtitle">
-                  Corporacion TAK - Guatemala
+                  Corporación TAK - Guatemala
                 </span>
                 <div className="qualification__calender">
-                  <i className="uil uil-calendar-alt"></i> 2023 - Actual
+                  <i className="uil uil-calendar-alt"></i> 2023 - 2024
                 </div>
               </div>
 
@@ -127,20 +145,7 @@ const Qualification = () => {
               <div></div>
               <div>
                 <span className="qualification__rounder"></span>
-                <span className="qualification__line"></span>
               </div>
-              <div>
-                <h3 className="qualification__title">Analista QA</h3>
-                <span className="qualification__subtitle">
-                  DXLATAM - Guatemala
-                </span>
-                <div className="qualification__calender">
-                  <i className="uil uil-calendar-alt"></i> 2022 - 2023
-                </div>
-              </div>
-            </div>
-
-            <div className="qualification__data">
               <div>
                 <h3 className="qualification__title">Desarrollador Jr</h3>
                 <span className="qualification__subtitle">DXLATAM - Guatemala</span>
@@ -149,10 +154,6 @@ const Qualification = () => {
                 </div>
               </div>
 
-              <div>
-                <span className="qualification__rounder"></span>
-                <span className="qualification__line"></span>
-              </div>
             </div>
           </div>
         </div>

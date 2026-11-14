@@ -22,6 +22,8 @@ const Testimonials = () => {
 
         <Swiper className="testimonial__container"
             loop={true}
+            slidesPerView={1}
+            slidesPerGroup={1}
             grabCursor={true}
             spaceBetween={24}
             pagination={{
@@ -38,14 +40,16 @@ const Testimonials = () => {
             }}
             modules={[Pagination]}
         >
-            {Data.map(({id, image, title, description, link})=>{
+            {Data.map(({id, image, initials, title, description, link, current})=>{
               
               
                 return(
-                    <SwiperSlide className='testimonial__card' key={id} onClick={()=>window.open(link)} >
-                        <img src={image} alt="" className='testimonial__img' />
+                    <SwiperSlide className='testimonial__card' key={id} >
+                        {image ? <img src={image} alt={`Logo de ${title}`} className={`testimonial__img${current ? ' testimonial__img--cofino' : ''}`} /> :
+                          <span className="testimonial__initials" aria-hidden="true">{initials}</span>}
                         
-                        <h3 className="testimonial__name">{title}</h3>
+                        <h3 className="testimonial__name">{link ? <a href={link} target="_blank" rel="noreferrer">{title}</a> : title}</h3>
+                        {current && <span className="testimonial__current">Empresa actual</span>}
                         
                         <p className="testimonial__description">{description} </p>
                     </SwiperSlide>
